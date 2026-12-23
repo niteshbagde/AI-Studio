@@ -1,0 +1,11 @@
+{
+ "installed": true,
+ "running": false,
+ "model": "acestep-v15-turbo",
+ "switch": {
+  "state": "idle"
+ },
+ "busy_apps": [
+  "ComfyUI"
+ ]
+}

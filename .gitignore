@@ -1,0 +1,7 @@
+target/
+.snapshots/
+*.tgz
+tests_live/*.log
+tests_live/*.png
+tests_live/golden_py/
+apps/desktop/src-tauri/gen/

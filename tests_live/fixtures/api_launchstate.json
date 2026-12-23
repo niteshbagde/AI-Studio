@@ -1,0 +1,6 @@
+{
+ "comfyui": {
+  "phase": "done",
+  "msg": "ComfyUI is ready. Your models are loaded into memory."
+ }
+}

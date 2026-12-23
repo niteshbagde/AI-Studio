@@ -1,0 +1,10 @@
+[package]
+name = "hub-websearch"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+hub-core.workspace = true
+serde.workspace = true
+similar.workspace = true
+thiserror.workspace = true

@@ -1,0 +1,13 @@
+[package]
+name = "hub-browser"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+async-trait.workspace = true
+hub-core.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tokio-util.workspace = true
+url.workspace = true

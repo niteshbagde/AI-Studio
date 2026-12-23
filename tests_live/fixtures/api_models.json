@@ -1,0 +1,14 @@
+{
+ "lmstudio": [
+  {
+   "file": "folder/sample.gguf",
+   "gb": 1.5
+  }
+ ],
+ "comfyui": [
+  {
+   "file": "folder/sample.gguf",
+   "gb": 1.5
+  }
+ ]
+}

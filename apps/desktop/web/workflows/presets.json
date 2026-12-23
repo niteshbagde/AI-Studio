@@ -1,0 +1,253 @@
+[
+ {
+  "id": "zimage",
+  "group": "Pictures",
+  "kind": "image",
+  "file": "zimage_t2i.json",
+  "title": "Realistic picture (best quality)",
+  "model": "Z-Image Turbo",
+  "note": "Photo-like pictures from a sentence. About 1 minute.",
+  "defaults": {
+   "width": 768,
+   "height": 768,
+   "steps": 8
+  },
+  "info": {
+   "summary": "Turns a written description into a realistic picture. Best choice for final results.",
+   "steps": [
+    "Open the Create tab (or press Use this template).",
+    "Type what you want to see. Say who or what, where, the light and the style. Example: an old fisherman mending a net at sunrise, realistic photo.",
+    "Press Create.",
+    "Wait about one minute. The very first picture takes longer because the model has to load.",
+    "Click Open full size to see or save the picture. It is also saved in your Outputs folder."
+   ],
+   "tips": [
+    "Words like realistic photo, oil painting or watercolor change the style.",
+    "Keep width and height at 768 or less. Bigger pictures can run out of graphics memory.",
+    "Not happy? Press Create again for a new version, or change a few words."
+   ]
+  },
+  "draft": {
+   "width": 512,
+   "height": 512,
+   "steps": 4
+  },
+  "upgrade": {
+   "mode": "hires",
+   "preset": "zimage_up",
+   "scale": 1.5,
+   "denoise": 0.5,
+   "steps": 12
+  }
+ },
+ {
+  "id": "klein",
+  "group": "Pictures",
+  "kind": "image",
+  "file": "klein_t2i.json",
+  "title": "Quick draft picture (fast)",
+  "model": "FLUX.2 Klein",
+  "note": "Good for testing ideas. About 30 seconds.",
+  "defaults": {
+   "width": 768,
+   "height": 768,
+   "steps": 4
+  },
+  "info": {
+   "summary": "A faster, lighter picture maker. Use it to test ideas quickly.",
+   "steps": [
+    "Open the Create tab (or press Use this template).",
+    "Describe the picture in one or two sentences.",
+    "Press Create and wait about 30 seconds.",
+    "Like the idea? Use the same words with the Realistic picture template for a nicer final result."
+   ],
+   "tips": [
+    "Fast drafts are perfect for trying many ideas.",
+    "Text inside pictures usually works better here than in other models."
+   ]
+  },
+  "upgrade": {
+   "mode": "hires",
+   "preset": "zimage_up",
+   "scale": 1.0,
+   "denoise": 0.6,
+   "steps": 12
+  }
+ },
+ {
+  "id": "wan_t2v",
+  "group": "Videos",
+  "kind": "video",
+  "file": "wan22_t2v.json",
+  "title": "Video from a description",
+  "model": "Wan 2.2",
+  "note": "Short clip (about 1.5 seconds). About 3 minutes.",
+  "defaults": {
+   "width": 640,
+   "height": 352,
+   "steps": 20,
+   "length": 33
+  },
+  "info": {
+   "summary": "Creates a short video from a written description of a scene and its movement.",
+   "steps": [
+    "Open the Create tab (or press Use this template).",
+    "Describe the scene AND what moves. Example: a red pickup truck driving along a mountain road at sunset, the camera follows.",
+    "Leave the size as it is for the first try.",
+    "Press Create and wait about 3 minutes. Do not start other heavy programs meanwhile.",
+    "The clip plays on the page. Click Open full size to save it. It is also saved in your Outputs folder."
+   ],
+   "tips": [
+    "Clips are short to save graphics memory. To make one longer, raise Video length in More options (24 frames is about 1 second). Above about 49 frames it may run out of memory.",
+    "Put several clips together later in a video editor to make a full video for YouTube or Facebook."
+   ]
+  },
+  "draft": {
+   "width": 384,
+   "height": 224,
+   "steps": 8,
+   "length": 17
+  },
+  "upgrade": {
+   "mode": "rerender"
+  }
+ },
+ {
+  "id": "wan_i2v",
+  "group": "Videos",
+  "kind": "video",
+  "file": "wan22_i2v.json",
+  "needs_image": true,
+  "title": "Bring a picture to life",
+  "model": "Wan 2.2",
+  "note": "Animates your own picture. About 3 minutes.",
+  "defaults": {
+   "width": 640,
+   "height": 352,
+   "steps": 20,
+   "length": 33
+  },
+  "info": {
+   "summary": "Takes a picture you choose and makes it move.",
+   "steps": [
+    "Open the Create tab (or press Use this template).",
+    "Press Choose file and pick a picture. A sharp picture with one clear subject works best.",
+    "Describe the movement. Example: the woman turns and smiles, wind moves her hair.",
+    "Press Create and wait about 3 minutes.",
+    "Play the result on the page. Click Open full size to save it."
+   ],
+   "tips": [
+    "Wide pictures (like 16:9) fit the video shape best.",
+    "Describe small, natural movements for the best result."
+   ]
+  },
+  "draft": {
+   "width": 384,
+   "height": 224,
+   "steps": 8,
+   "length": 17
+  },
+  "upgrade": {
+   "mode": "rerender"
+  }
+ },
+ {
+  "id": "model3d",
+  "group": "3D models",
+  "kind": "3d",
+  "file": "triposr_3d.json",
+  "needs_image": true,
+  "no_prompt": false,
+  "title": "3D object (from words or a picture)",
+  "model": "TripoSR",
+  "note": "Describe an object or pick a picture. The background is removed automatically for a cleaner shape.",
+  "defaults": {},
+  "info": {
+   "summary": "Builds a 3D model (a mesh) from a single picture of an object. Great for props such as barrels, signs, crates or ramps.",
+   "steps": [
+    "Create a clear picture of ONE object on a plain background. You can make it with the Realistic picture template. Example: a wooden barrel, plain white background, studio photo.",
+    "Open the Create tab and choose this template (3D object from a picture).",
+    "Press Choose file and pick that picture. No description is needed.",
+    "Press Create and wait. The 3D file appears on the page.",
+    "Download the file. Open Blender, choose File, then Import, and pick the file.",
+    "In Blender, check the size and the faces, then export it in the format your game or 3D app needs."
+   ],
+   "tips": [
+    "Objects with a plain background and soft light work best.",
+    "Cars and people are hard for this method. Use it for simple props.",
+    "This template only makes the visible 3D shape, without physics or moving parts."
+   ]
+  },
+  "upgrade": {
+   "mode": "highres3d"
+  }
+ },
+ {
+  "id": "zimage_up",
+  "group": "Pictures",
+  "kind": "image",
+  "file": "zimage_up.json",
+  "needs_image": true,
+  "hidden": true,
+  "title": "Upgrade picture",
+  "model": "Z-Image Turbo",
+  "note": "Re-draws a draft in more detail.",
+  "defaults": {},
+  "info": {}
+ },
+ {
+  "id": "ltx_t2v",
+  "group": "Videos",
+  "kind": "video",
+  "file": "ltx_t2v.json",
+  "title": "Fast video from a description",
+  "model": "LTX-Video 2B (fast)",
+  "note": "Much faster than Wan. Good for quick tests and loops.",
+  "defaults": {
+   "width": 640,
+   "height": 384,
+   "steps": 8,
+   "length": 49
+  },
+  "info": {
+   "summary": "Creates a short video quickly from a written scene.",
+   "steps": [
+    "Describe the scene and the movement.",
+    "Pick a camera move and a shape in the options.",
+    "Press Create."
+   ],
+   "tips": [
+    "Fast model: a short clip in about a minute.",
+    "Keep clips short if your graphics card has little memory."
+   ]
+  }
+ },
+ {
+  "id": "ltx_i2v",
+  "group": "Videos",
+  "kind": "video",
+  "file": "ltx_i2v.json",
+  "needs_image": true,
+  "title": "Fast: bring a picture to life",
+  "model": "LTX-Video 2B (fast)",
+  "note": "Animates your picture in about a minute.",
+  "defaults": {
+   "width": 640,
+   "height": 384,
+   "steps": 8,
+   "length": 49
+  },
+  "info": {
+   "summary": "Animates a picture you choose, quickly.",
+   "steps": [
+    "Describe the scene and the movement.",
+    "Pick a camera move and a shape in the options.",
+    "Press Create."
+   ],
+   "tips": [
+    "Fast model: a short clip in about a minute.",
+    "Keep clips short if your graphics card has little memory."
+   ]
+  }
+ }
+]

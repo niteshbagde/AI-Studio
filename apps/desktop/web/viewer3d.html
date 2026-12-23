@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>3D viewer</title>
+<style>
+html,body{margin:0;height:100%;background:#0b0f17;color:#e6ecf5;font:14px system-ui,"Segoe UI",sans-serif;overflow:hidden}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;outline:none}
+#msg{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px;pointer-events:none;line-height:1.5}
+#msg small{color:#b4c0d3;max-width:420px}
+.spin{width:34px;height:34px;border:3px solid rgba(255,255,255,.15);border-top-color:#6366f1;border-radius:50%;animation:s .9s linear infinite}@keyframes s{to{transform:rotate(360deg)}}
+#bar{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:6px;flex-wrap:wrap;justify-content:center;padding:6px;background:rgba(14,20,31,.88);border:1px solid #33415c;border-radius:12px;max-width:96%;backdrop-filter:blur(6px);opacity:0;transition:opacity .3s}
+#bar.on{opacity:1}
+#bar button{background:#2b3548;color:#eef2f8;border:1px solid #3d4a62;border-radius:8px;padding:7px 11px;font:inherit;font-size:13px;cursor:pointer;transition:background .2s,transform .12s}
+#bar button:hover{background:#364259}#bar button:active{transform:scale(.96)}#bar button.on{background:#4f46e5;border-color:#6366f1;color:#fff}
+#info{position:fixed;top:10px;left:12px;right:12px;font-size:12px;color:#d5deec;background:rgba(14,20,31,.75);padding:6px 10px;border-radius:8px;width:fit-content;max-width:92%;display:none}
+body.thumb #bar,body.thumb #info{display:none!important}body.light{background:#e9eef6}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
+</head><body>
+<canvas id="c"></canvas>
+<div id="msg"><div class="spin"></div><div>Loading the 3D model...</div></div>
+<div id="info"></div>
+<div id="bar"><button id="bSpin" class="on">Spin</button><button id="bWire">Wireframe</button><button id="bGrid" class="on">Floor grid</button><button id="bBg">Light background</button><button id="bReset">Reset view</button></div>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {OBJLoader} from 'three/addons/loaders/OBJLoader.js';
+import {MTLLoader} from 'three/addons/loaders/MTLLoader.js';
+import {PLYLoader} from 'three/addons/loaders/PLYLoader.js';
+import {STLLoader} from 'three/addons/loaders/STLLoader.js';
+import {FBXLoader} from 'three/addons/loaders/FBXLoader.js';
+import {ColladaLoader} from 'three/addons/loaders/ColladaLoader.js';
+const $=id=>document.getElementById(id);
+const q=new URLSearchParams(location.search),src=q.get('src')||'',name=q.get('name')||src.split('/').pop(),thumb=q.has('thumb');
+const ext=name.split('?')[0].split('.').pop().toLowerCase();
+if(thumb)document.body.classList.add('thumb');
+const post=o=>{if(parent!==window)parent.postMessage(Object.assign({source:'viewer3d',name},o),'*')};
+const fail=(why,detail)=>{$('msg').innerHTML='<div style="font-size:17px;font-weight:600">This 3D file could not be shown</div><small>'+why+'</small>';post({type:'loaded',ok:false,error:detail||why})};
+let renderer;
+try{renderer=new THREE.WebGLRenderer({canvas:$('c'),antialias:true,preserveDrawingBuffer:thumb});}
+catch(e){fail('Your browser could not start 3D graphics. You can still download the file and open it in Blender.','webgl');throw e}
+renderer.setPixelRatio(thumb?1:Math.min(devicePixelRatio,2));
+const scene=new THREE.Scene(),dark=0x0b0f17,light=0xe9eef6;scene.background=new THREE.Color(dark);
+const camera=new THREE.PerspectiveCamera(40,1,0.01,500);
+scene.add(new THREE.HemisphereLight(0xffffff,0x3b4660,1.3));
+const k1=new THREE.DirectionalLight(0xffffff,2.4);k1.position.set(3,5,4);scene.add(k1);
+const k2=new THREE.DirectionalLight(0xbcd0ff,1.0);k2.position.set(-4,2,-3);scene.add(k2);
+const grid=new THREE.GridHelper(8,16,0x4a5a7a,0x263248);scene.add(grid);
+const controls=new OrbitControls(camera,$('c'));controls.enableDamping=true;controls.autoRotate=!thumb;controls.autoRotateSpeed=1.6;
+let model=null,home={p:new THREE.Vector3(2.4,1.6,3.2)};
+function size(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+addEventListener('resize',size);size();
+async function load(){
+ const u=src;
+ if(ext=='glb'||ext=='gltf')return (await new GLTFLoader().loadAsync(u)).scene;
+ if(ext=='obj'){const l=new OBJLoader();
+  try{const m=u.replace(/\.obj$/i,'.mtl'),r=await fetch(m,{method:'HEAD'});
+   if(r.ok){const mats=await new MTLLoader().setResourcePath(u.slice(0,u.lastIndexOf('/')+1)).loadAsync(m);mats.preload();l.setMaterials(mats)}}catch(e){}
+  return l.loadAsync(u)}
+ if(ext=='ply'){const g=await new PLYLoader().loadAsync(u);
+  if(!g.index&&!g.attributes.normal&&g.attributes.position.count%3!=0)return new THREE.Points(g,new THREE.PointsMaterial({size:0.01,vertexColors:!!g.attributes.color,color:0xa5b4fc}));
+  return new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:0xb8c4e6,roughness:.6,metalness:.05}))}
+ if(ext=='stl'){const g=await new STLLoader().loadAsync(u);return new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:0xb8c4e6,roughness:.6,metalness:.05}))}
+ if(ext=='fbx')return new FBXLoader().loadAsync(u);
+ if(ext=='dae')return (await new ColladaLoader().loadAsync(u)).scene;
+ throw new Error('Unsupported file type: .'+ext)}
+function prepare(obj){
+ const root=new THREE.Group();root.add(obj);let tris=0,verts=0;
+ obj.traverse(o=>{if(!(o.isMesh||o.isPoints))return;const g=o.geometry;if(!g)return;
+  if(o.isMesh&&!g.attributes.normal)g.computeVertexNormals();
+  verts+=g.attributes.position?g.attributes.position.count:0;tris+=o.isMesh?(g.index?g.index.count:(g.attributes.position?g.attributes.position.count:0))/3:0;
+  if(!o.material)o.material=new THREE.MeshStandardMaterial({color:0xb8c4e6});
+  (Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{if(!m)return;m.side=THREE.DoubleSide;if(g.attributes.color&&'vertexColors' in m)m.vertexColors=true;m.needsUpdate=true})});
+ root.updateMatrixWorld(true);
+ const box=new THREE.Box3().setFromObject(root),sz=box.getSize(new THREE.Vector3()),ctr=box.getCenter(new THREE.Vector3()),mx=Math.max(sz.x,sz.y,sz.z)||1;
+ if(!isFinite(mx)||box.isEmpty())throw new Error('The file has no visible shape');
+ root.position.sub(ctr);const wrap=new THREE.Group();wrap.add(root);wrap.scale.setScalar(2.4/mx);scene.add(wrap);
+ const b2=new THREE.Box3().setFromObject(wrap);grid.position.y=b2.min.y-0.001;
+ return {wrap,tris:Math.round(tris),verts,dims:[sz.x,sz.y,sz.z]}}
+const f=n=>Math.abs(n)>=100?n.toFixed(0):Math.abs(n)>=10?n.toFixed(1):n.toFixed(2);
+try{
+ const obj=await load(),r=prepare(obj);model=r.wrap;
+ camera.position.copy(home.p);controls.target.set(0,0,0);controls.update();
+ $('msg').style.display='none';
+ $('info').style.display=thumb?'none':'block';
+ $('info').textContent='Size: '+r.dims.map(f).join(' x ')+' (model units)  |  '+r.tris.toLocaleString()+' triangles';
+ $('bar').classList.add('on');
+ post({type:'loaded',ok:true,tris:r.tris,verts:r.verts,dims:r.dims});
+ if(thumb){camera.position.set(2.6,1.7,3.4);camera.lookAt(0,0,0);renderer.render(scene,camera);renderer.render(scene,camera);
+  post({type:'thumb',data:$('c').toDataURL('image/jpeg',0.82)})}
+}catch(e){fail('The file may be damaged or in a format this viewer does not support. You can still download it and open it in Blender. ('+(e.message||e)+')',String(e.message||e))}
+$('bSpin').onclick=e=>{controls.autoRotate=!controls.autoRotate;e.target.classList.toggle('on',controls.autoRotate)};
+$('bGrid').onclick=e=>{grid.visible=!grid.visible;e.target.classList.toggle('on',grid.visible)};
+$('bWire').onclick=e=>{const on=e.target.classList.toggle('on');if(model)model.traverse(o=>{if(o.isMesh)(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{if(m)m.wireframe=on})})};
+$('bBg').onclick=e=>{const on=e.target.classList.toggle('on');scene.background=new THREE.Color(on?light:dark);document.body.classList.toggle('light',on);e.target.textContent=on?'Dark background':'Light background'};
+$('bReset').onclick=()=>{camera.position.copy(home.p);controls.target.set(0,0,0);controls.update()};
+renderer.setAnimationLoop(()=>{if(thumb)return;controls.update();renderer.render(scene,camera)});
+</script></body></html>

@@ -1,0 +1,26 @@
+{
+ "apps": {
+  "comfyui": {
+   "name": "ComfyUI (pictures, videos and 3D)",
+   "url": "http://127.0.0.1:8188",
+   "running": true
+  },
+  "lmstudio": {
+   "name": "LM Studio (AI chat)",
+   "url": "http://127.0.0.1:1234",
+   "running": false
+  },
+  "acestep": {
+   "name": "ACE-Step (music and songs)",
+   "url": null,
+   "running": false
+  }
+ },
+ "system": {
+  "gpu": "n/a",
+  "ram_free_gb": null,
+  "disk_C": 1.5,
+  "disk_D": 1.5,
+  "disk_E": 1.5
+ }
+}

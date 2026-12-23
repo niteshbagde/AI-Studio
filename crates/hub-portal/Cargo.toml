@@ -1,0 +1,33 @@
+[package]
+name = "hub-portal"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+axum = "0.8"
+base64 = "0.23"
+chrono.workspace = true
+fs2 = "0.4"
+futures-util = { version = "0.3", default-features = false, features = ["std"] }
+hub-core.workspace = true
+hub-models = { path = "../hub-models" }
+hub-websearch = { path = "../hub-websearch" }
+percent-encoding = "2"
+serde.workspace = true
+# Only talks to local services, so no TLS; model downloads go through curl.
+reqwest = { version = "0.13", default-features = false, features = ["json", "multipart"] }
+# preserve_order: studio.js uses files[0], so ComfyUI's output node order must survive.
+serde_json = { workspace = true, features = ["preserve_order"] }
+tokio = { workspace = true, features = ["signal"] }
+tokio-util = { workspace = true, features = ["io"] }
+url.workspace = true
+uuid = { version = "1", features = ["v4"] }
+walkdir.workspace = true
+include_dir = "0.7.4"
+dirs = "7"
+zip = { version = "9.10.1", default-features = false, features = ["deflate"] }
+
+[dev-dependencies]
+tempfile = "3"
+tower = { version = "0.5", features = ["util"] }
+url.workspace = true

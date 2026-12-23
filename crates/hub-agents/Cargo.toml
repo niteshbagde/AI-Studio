@@ -1,0 +1,12 @@
+[package]
+name = "hub-agents"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+async-trait.workspace = true
+hub-core.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tokio-util.workspace = true

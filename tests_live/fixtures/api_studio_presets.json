@@ -1,0 +1,222 @@
+[
+ {
+  "id": "sample0",
+  "group": "Pictures",
+  "kind": "image",
+  "file": "sample0.json",
+  "title": "Sample",
+  "model": "Sample",
+  "note": "x",
+  "defaults": {
+   "width": 1,
+   "height": 1,
+   "steps": 1
+  },
+  "info": {
+   "summary": "x",
+   "steps": [
+    "x",
+    "x",
+    "x",
+    "x",
+    "x"
+   ],
+   "tips": [
+    "x",
+    "x",
+    "x"
+   ]
+  },
+  "draft": {
+   "width": 1,
+   "height": 1,
+   "steps": 1
+  },
+  "upgrade": {
+   "mode": "x",
+   "preset": "x",
+   "scale": 1.5,
+   "denoise": 1.5,
+   "steps": 1
+  },
+  "available": true
+ },
+ {
+  "id": "sample1",
+  "group": "Pictures",
+  "kind": "image",
+  "file": "sample1.json",
+  "title": "Sample",
+  "model": "Sample",
+  "note": "x",
+  "defaults": {
+   "width": 1,
+   "height": 1,
+   "steps": 1
+  },
+  "info": {
+   "summary": "x",
+   "steps": [
+    "x",
+    "x",
+    "x",
+    "x"
+   ],
+   "tips": [
+    "x",
+    "x"
+   ]
+  },
+  "upgrade": {
+   "mode": "x",
+   "preset": "x",
+   "scale": 1.5,
+   "denoise": 1.5,
+   "steps": 1
+  },
+  "available": true
+ },
+ {
+  "id": "sample2",
+  "group": "Pictures",
+  "kind": "image",
+  "file": "sample2.json",
+  "needs_image": true,
+  "title": "Sample",
+  "model": "Sample",
+  "note": "x",
+  "defaults": {
+   "width": 1,
+   "height": 1,
+   "steps": 1,
+   "length": 1
+  },
+  "info": {
+   "summary": "x",
+   "steps": [
+    "x",
+    "x",
+    "x",
+    "x",
+    "x"
+   ],
+   "tips": [
+    "x",
+    "x"
+   ]
+  },
+  "draft": {
+   "width": 1,
+   "height": 1,
+   "steps": 1,
+   "length": 1
+  },
+  "upgrade": {
+   "mode": "x"
+  },
+  "available": true
+ },
+ {
+  "id": "sample3",
+  "group": "Pictures",
+  "kind": "image",
+  "file": "sample3.json",
+  "needs_image": true,
+  "no_prompt": false,
+  "title": "Sample",
+  "model": "Sample",
+  "note": "x",
+  "defaults": {},
+  "info": {
+   "summary": "x",
+   "steps": [
+    "x",
+    "x",
+    "x",
+    "x",
+    "x",
+    "x"
+   ],
+   "tips": [
+    "x",
+    "x",
+    "x"
+   ]
+  },
+  "upgrade": {
+   "mode": "x"
+  },
+  "available": true
+ },
+ {
+  "id": "sample4",
+  "group": "Pictures",
+  "kind": "image",
+  "file": "sample4.json",
+  "needs_image": true,
+  "hidden": true,
+  "title": "Sample",
+  "model": "Sample",
+  "note": "x",
+  "defaults": {},
+  "info": {},
+  "available": true
+ },
+ {
+  "id": "sample5",
+  "group": "Pictures",
+  "kind": "image",
+  "file": "sample5.json",
+  "title": "Sample",
+  "model": "Sample",
+  "note": "x",
+  "defaults": {
+   "width": 1,
+   "height": 1,
+   "steps": 1,
+   "length": 1
+  },
+  "info": {
+   "summary": "x",
+   "steps": [
+    "x",
+    "x",
+    "x"
+   ],
+   "tips": [
+    "x",
+    "x"
+   ]
+  },
+  "available": true
+ },
+ {
+  "id": "sample6",
+  "group": "Pictures",
+  "kind": "image",
+  "file": "sample6.json",
+  "needs_image": true,
+  "title": "Sample",
+  "model": "Sample",
+  "note": "x",
+  "defaults": {
+   "width": 1,
+   "height": 1,
+   "steps": 1,
+   "length": 1
+  },
+  "info": {
+   "summary": "x",
+   "steps": [
+    "x",
+    "x",
+    "x"
+   ],
+   "tips": [
+    "x",
+    "x"
+   ]
+  },
+  "available": true
+ }
+]

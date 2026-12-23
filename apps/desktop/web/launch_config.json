@@ -1,0 +1,10 @@
+﻿{
+  "comfyui": {
+    "_note": "Files (relative to ComfyUI\\models) read into RAM cache after launch so the first run starts fast. Edit to switch default set.",
+    "warm": ["unet\\z-image-turbo-Q4_K_M.gguf", "text_encoders\\qwen_3_4b_fp8_mixed.safetensors", "vae\\ae.safetensors"]
+  },
+  "lmstudio": {
+    "_note": "Model key/partial name for 'lms load'. gpu = fraction of layers offloaded (0-1).",
+    "load": "", "gpu": "0.6", "context": "4096"
+  }
+}

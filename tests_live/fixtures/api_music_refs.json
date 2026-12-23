@@ -1,0 +1,10 @@
+{
+ "ok": true,
+ "refs": [
+  {
+   "ref": "ref:a.wav",
+   "name": "a.wav",
+   "url": "/api/music/ref/a.wav"
+  }
+ ]
+}

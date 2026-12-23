@@ -1,0 +1,64 @@
+{
+ "ok": true,
+ "models": [
+  {
+   "id": "acestep-v15-turbo",
+   "name": "Turbo (fast, recommended)",
+   "steps": 8,
+   "max_steps": 8,
+   "cfg": false,
+   "fits": true,
+   "note": "Fast, good quality. Best for trying ideas. Makes a 1 minute song in about 30 seconds.",
+   "downloaded": true,
+   "current": true
+  },
+  {
+   "id": "acestep-v15-sft",
+   "name": "SFT (cleaner sound, slower)",
+   "steps": 32,
+   "max_steps": 60,
+   "cfg": true,
+   "fits": true,
+   "note": "Higher audio quality and follows your words more closely, but takes several times longer.",
+   "downloaded": true,
+   "current": false
+  },
+  {
+   "id": "acestep-v15-base",
+   "name": "Base (most variety)",
+   "steps": 32,
+   "max_steps": 60,
+   "cfg": true,
+   "fits": true,
+   "note": "Most creative variety. Slower.",
+   "downloaded": true,
+   "current": false
+  },
+  {
+   "id": "acestep-v15-xl-turbo",
+   "name": "XL Turbo (best, needs big card)",
+   "steps": 8,
+   "max_steps": 8,
+   "cfg": false,
+   "fits": false,
+   "note": "4B model. Needs about 12 GB of graphics memory or more.",
+   "downloaded": false,
+   "current": false
+  },
+  {
+   "id": "acestep-v15-xl-sft",
+   "name": "XL SFT (top quality, needs big card)",
+   "steps": 32,
+   "max_steps": 60,
+   "cfg": true,
+   "fits": false,
+   "note": "Highest quality. Needs 12 GB of graphics memory or more.",
+   "downloaded": false,
+   "current": false
+  }
+ ],
+ "current": "acestep-v15-turbo",
+ "switch": {
+  "state": "idle"
+ }
+}

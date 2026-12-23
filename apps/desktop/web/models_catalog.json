@@ -1,0 +1,58 @@
+﻿[
+    {
+        "name":  "Z-Image Turbo Q4_K_M (image, main)",
+        "folder":  "unet",
+        "gb":  4.67,
+        "url":  "https://huggingface.co/unsloth/Z-Image-Turbo-GGUF/resolve/main/z-image-turbo-Q4_K_M.gguf"
+    },
+    {
+        "name":  "FLUX.2 Klein 4B Q4_K_M (image, fast)",
+        "folder":  "unet",
+        "gb":  2.43,
+        "url":  "https://huggingface.co/unsloth/FLUX.2-klein-4B-GGUF/resolve/main/flux-2-klein-4b-Q4_K_M.gguf"
+    },
+    {
+        "name":  "Wan 2.2 TI2V-5B Q4_K_M (video)",
+        "folder":  "unet",
+        "gb":  3.2,
+        "url":  "https://huggingface.co/QuantStack/Wan2.2-TI2V-5B-GGUF/resolve/main/Wan2.2-TI2V-5B-Q4_K_M.gguf"
+    },
+    {
+        "name":  "Wan 2.2 TI2V-5B Q3_K_M (video, lighter)",
+        "folder":  "unet",
+        "gb":  2.37,
+        "url":  "https://huggingface.co/QuantStack/Wan2.2-TI2V-5B-GGUF/resolve/main/Wan2.2-TI2V-5B-Q3_K_M.gguf",
+        "optional":  true
+    },
+    {
+        "url":  "https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/text_encoders/qwen_3_4b_fp8_mixed.safetensors",
+        "gb":  5.25,
+        "name":  "Qwen3-4B text encoder fp8 (Z-Image, Klein-try)",
+        "folder":  "text_encoders"
+    },
+    {
+        "url":  "https://huggingface.co/Comfy-Org/flux2-klein-4B/resolve/main/split_files/text_encoders/qwen_3_4b.safetensors",
+        "gb":  7.49,
+        "name":  "Qwen3-4B text encoder bf16 (Klein official)",
+        "folder":  "text_encoders",
+        "optional":  true
+    },
+    {
+        "url":  "https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/vae/ae.safetensors",
+        "gb":  0.31,
+        "name":  "Z-Image VAE (ae)",
+        "folder":  "vae"
+    },
+    {
+        "url":  "https://huggingface.co/Comfy-Org/flux2-klein-4B/resolve/main/split_files/vae/flux2-vae.safetensors",
+        "gb":  0.31,
+        "name":  "FLUX.2 VAE (Klein)",
+        "folder":  "vae"
+    },
+    {
+        "url":  "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/vae/wan2.2_vae.safetensors",
+        "gb":  1.31,
+        "name":  "Wan 2.2 VAE (TI2V-5B)",
+        "folder":  "vae"
+    }
+]

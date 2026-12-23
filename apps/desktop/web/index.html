@@ -1,0 +1,907 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local AI Studio - Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --card-bg: rgba(18, 24, 38, 0.7);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --card-hover: rgba(30, 41, 59, 0.8);
+      --tx: #f1f5f9;
+      --tx-dim: #94a3b8;
+      --tx-muted: #64748b;
+      --pri: #6366f1;
+      --pri-glow: rgba(99, 102, 241, 0.35);
+      --sec: #8b5cf6;
+      --accent: #06b6d4;
+      --ok: #10b981;
+      --ok-glow: rgba(16, 185, 129, 0.3);
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      background-color: var(--bg);
+      color: var(--tx);
+      font-family: 'Outfit', system-ui, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Ambient glowing background mesh */
+    body::before {
+      content: '';
+      position: fixed;
+      top: -150px;
+      left: 10%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, rgba(0,0,0,0) 70%);
+      filter: blur(80px);
+      z-index: -1;
+      pointer-events: none;
+      animation: floatOrb 18s ease-in-out infinite alternate;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      bottom: -100px;
+      right: 10%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(6, 182, 212, 0.12) 0%, rgba(0,0,0,0) 70%);
+      filter: blur(90px);
+      z-index: -1;
+      pointer-events: none;
+      animation: floatOrb 22s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(80px, 60px) scale(1.15); }
+    }
+
+    /* Top Navigation Header */
+    header {
+      background: rgba(11, 15, 23, 0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--card-border);
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--pri), var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 20px var(--pri-glow);
+    }
+
+    .brand-icon svg {
+      width: 20px;
+      height: 20px;
+      fill: #fff;
+    }
+
+    .brand-title {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(120deg, #fff 40%, var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-badge {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 20px;
+      background: rgba(99, 102, 241, 0.15);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      color: #a5b4fc;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* System Telemetry Bar */
+    .telemetry {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .telemetry-chip {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--card-border);
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ok);
+      box-shadow: 0 0 10px var(--ok-glow);
+      position: relative;
+    }
+
+    .pulse-dot::after {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: -2px;
+      right: -2px;
+      bottom: -2px;
+      border-radius: 50%;
+      border: 1.5px solid var(--ok);
+      animation: ripple 2s infinite ease-out;
+    }
+
+    @keyframes ripple {
+      0% { transform: scale(1); opacity: 1; }
+      100% { transform: scale(2.5); opacity: 0; }
+    }
+
+    /* Tabs Navigation */
+    nav#tabs {
+      display: flex;
+      gap: 6px;
+      padding: 10px 28px;
+      background: rgba(14, 20, 31, 0.6);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--card-border);
+      overflow-x: auto;
+    }
+
+    nav button {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--tx-dim);
+      padding: 9px 18px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: var(--transition);
+      font-family: inherit;
+      white-space: nowrap;
+    }
+
+    nav button:hover {
+      color: var(--tx);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    nav button.on {
+      background: rgba(99, 102, 241, 0.15);
+      color: #fff;
+      border-color: rgba(99, 102, 241, 0.35);
+      box-shadow: 0 0 15px rgba(99, 102, 241, 0.2);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 24px 28px;
+    }
+
+    section {
+      display: none;
+      animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    section.on { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Dashboard Metrics Grid */
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .metric-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      backdrop-filter: blur(16px);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .metric-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--pri), transparent);
+      opacity: 0;
+      transition: var(--transition);
+    }
+
+    .metric-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(99, 102, 241, 0.3);
+      box-shadow: 0 10px 25px -5px rgba(0,0,0,0.4);
+    }
+
+    .metric-card:hover::before { opacity: 1; }
+
+    .metric-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .metric-label {
+      font-size: 12px;
+      color: var(--tx-muted);
+      text-transform: uppercase;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+
+    .metric-value {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .metric-bar {
+      height: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .metric-bar-fill {
+      height: 100%;
+      border-radius: 10px;
+      background: linear-gradient(90deg, var(--pri), var(--accent));
+      transition: width 0.8s ease;
+    }
+
+    /* Section Headers */
+    .section-title {
+      font-size: 17px;
+      font-weight: 600;
+      margin: 24px 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title svg {
+      width: 18px;
+      height: 18px;
+      stroke: var(--pri);
+    }
+
+    /* App Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      backdrop-filter: blur(16px);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(99, 102, 241, 0.35);
+      background: var(--card-hover);
+      box-shadow: 0 14px 30px -8px rgba(0, 0, 0, 0.5), 0 0 20px rgba(99, 102, 241, 0.15);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .app-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--card-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .app-meta {
+      flex: 1;
+    }
+
+    .card h3 {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--tx);
+      margin-bottom: 4px;
+    }
+
+    .app-desc {
+      font-size: 12px;
+      color: var(--tx-muted);
+      line-height: 1.4;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .status-badge.online {
+      background: rgba(16, 185, 129, 0.12);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.25);
+    }
+
+    .status-badge.offline {
+      background: rgba(148, 163, 184, 0.08);
+      color: var(--tx-dim);
+      border: 1px solid rgba(148, 163, 184, 0.15);
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #64748b;
+    }
+
+    .dot.on {
+      background: var(--ok);
+      box-shadow: 0 0 8px var(--ok);
+    }
+
+    .card-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* Buttons */
+    .btn {
+      background: linear-gradient(135deg, var(--pri), #4f46e5);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-sm);
+      padding: 8px 16px;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: var(--transition);
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.25);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(99, 102, 241, 0.4);
+      filter: brightness(1.1);
+    }
+
+    .btn:active { transform: translateY(0); }
+
+    .btn.alt {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--tx-dim);
+      border-color: var(--card-border);
+      box-shadow: none;
+    }
+
+    .btn.alt:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--tx);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Quick Workflows Grid */
+    .workflow-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .wf-card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px dashed rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .wf-card:hover {
+      background: rgba(99, 102, 241, 0.06);
+      border-color: rgba(99, 102, 241, 0.4);
+      transform: translateY(-2px);
+    }
+
+    .wf-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .wf-badge {
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      font-weight: 600;
+    }
+
+    .wf-desc {
+      font-size: 12px;
+      color: var(--tx-muted);
+    }
+
+    /* ComfyUI Frame & Canvas */
+    .canvas-wrap {
+      background: #000;
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+      position: relative;
+    }
+
+    .canvas-bar {
+      background: rgba(18, 24, 38, 0.95);
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    iframe {
+      width: 100%;
+      height: 80vh;
+      border: 0;
+      display: block;
+      background: #111;
+    }
+
+    /* Tables & Inputs */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    th, td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--card-border);
+      text-align: left;
+      font-size: 13px;
+    }
+
+    th {
+      color: var(--tx-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: 0.05em;
+    }
+
+    tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    pre {
+      white-space: pre-wrap;
+      background: rgba(10, 14, 22, 0.8);
+      padding: 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--card-border);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      line-height: 1.6;
+      color: #cbd5e1;
+    }
+
+    .tip-box {
+      background: rgba(99, 102, 241, 0.08);
+      border: 1px solid rgba(99, 102, 241, 0.2);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      header { flex-direction: column; align-items: flex-start; gap: 12px; }
+      .telemetry { width: 100%; justify-content: flex-start; }
+    }
+  </style>
+<link rel="stylesheet" href="polish.css?v=2"><link rel="stylesheet" href="uniform.css?v=5"></head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <header>
+    <div class="brand">
+      <div class="brand-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      </div>
+      <div>
+        <div class="brand-title">Local AI Studio</div>
+      </div>
+    </div>
+
+    <div class="telemetry">
+      <div class="telemetry-chip" id="gpu-chip">
+        <span class="pulse-dot"></span>
+        <span id="gpu-text">Graphics card: checking...</span>
+      </div>
+      <div class="telemetry-chip" id="disk-chip">
+        <span id="disk-text">Free space: --</span>
+      </div>
+      <button class="btn alt" onclick="status()" title="Refresh" style="padding:6px 10px">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6M1 20v-6h6M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <nav id="tabs"></nav>
+
+  <!-- Main Content -->
+  <main>
+    <!-- TAB 1: Apps & Dashboard -->
+    <section id="home">
+      <!-- Hardware Telemetry Dashboard Cards -->
+      <div class="metrics-row">
+        <div class="metric-card">
+          <div class="metric-header">
+            <span class="metric-label">Graphics memory in use</span>
+            <span class="status-badge online" id="vram-badge">--</span>
+          </div>
+          <div class="metric-value" id="vram-val">--</div>
+          <div class="metric-bar"><div class="metric-bar-fill" id="vram-bar" style="width: 10%"></div></div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-header">
+            <span class="metric-label">Graphics card temperature</span>
+            <span class="metric-label">Healthy: under 75 °C</span>
+          </div>
+          <div class="metric-value" id="temp-val">-- °C</div>
+          <div class="metric-bar"><div class="metric-bar-fill" id="temp-bar" style="width: 35%; background: linear-gradient(90deg, #10b981, #f59e0b)"></div></div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-header">
+            <span class="metric-label">Free disk space</span>
+            <span class="metric-label" id="drive-name"></span>
+          </div>
+          <div class="metric-value" id="drive-val">--</div>
+          <div class="metric-bar"><div class="metric-bar-fill" id="drive-bar" style="width: 0; background: linear-gradient(90deg, #06b6d4, #6366f1)"></div></div>
+        </div>
+      </div>
+
+      <!-- Applications Grid -->
+      <h2 class="section-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+        Your apps
+      </h2>
+      <div class="grid" id="apps"></div>
+
+      <!-- Quick Workflows -->
+      <h2 class="section-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+        Ready-made templates
+      </h2>
+      <div class="workflow-grid">
+        <div class="wf-card" onclick="show('image')">
+          <div class="wf-title">
+            <span>⚡ Realistic picture</span>
+            <span class="wf-badge">About 1 minute</span>
+          </div>
+          <p class="wf-desc">Turns a sentence into a photo-like picture.</p>
+        </div>
+
+        <div class="wf-card" onclick="show('image')">
+          <div class="wf-title">
+            <span>🚀 Quick draft picture</span>
+            <span class="wf-badge">About 30 seconds</span>
+          </div>
+          <p class="wf-desc">A fast way to test your ideas.</p>
+        </div>
+
+        <div class="wf-card" onclick="show('image')">
+          <div class="wf-title">
+            <span>🎬 Short video</span>
+            <span class="wf-badge">About 3 minutes</span>
+          </div>
+          <p class="wf-desc">Makes a short video from words or from your own picture.</p>
+        </div>
+
+        <div class="wf-card" onclick="show('image')">
+          <div class="wf-title">
+            <span>🧊 3D object</span>
+            <span class="wf-badge">For games and 3D apps</span>
+          </div>
+          <p class="wf-desc">Turns one picture into a 3D model.</p>
+        </div>
+
+        <div class="wf-card" onclick="show('music')">
+          <div class="wf-title">
+            <span>🎵 Song from words</span>
+            <span class="wf-badge">A few minutes</span>
+          </div>
+          <p class="wf-desc">Describe a song or background music and it is made for you, with or without singing.</p>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <span style="font-size:18px">💡</span>
+        <div><strong>Tip:</strong> Make one picture or video at a time and close other heavy programs while you wait.</div>
+      </div>
+    </section>
+
+    <!-- TAB 2: ComfyUI Editor (ComfyUI) -->
+    <section id="image">
+      <div class="canvas-wrap">
+        <div class="canvas-bar">
+          <div class="row">
+            <span class="pulse-dot"></span>
+            <strong style="font-size:14px">ComfyUI Live Node Canvas</strong>
+          </div>
+          <div class="row">
+            <button class="btn alt" onclick="$('#cf').src='http://127.0.0.1:8188'">Reload Canvas</button>
+            <a class="btn" target="_blank" href="http://127.0.0.1:8188">Open in New Tab ↗</a>
+          </div>
+        </div>
+        <iframe id="cf" src="about:blank"></iframe>
+      </div>
+    </section>
+
+    <!-- TAB 3: Models Hub -->
+    <section id="models">
+      <div id="mods"></div>
+    </section>
+
+    <!-- TAB 4: Brain & Memory -->
+    <section id="memory">
+      <h2 class="section-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 14 14"></polyline></svg>
+        Project Notes
+      </h2>
+      <div id="cps"></div>
+    </section>
+  </main>
+
+  <script>
+    const $ = s => document.querySelector(s);
+    const tabs = [
+      ['home', '⚡ Dashboard'],
+      ['image', '🎨 ComfyUI Editor'],
+      ['models', '📦 Models'],
+      ['memory', '🧠 Project Notes']
+    ];
+
+    $('#tabs').innerHTML = tabs.map(t => `<button data-t="${t[0]}">${t[1]}</button>`).join('');
+
+    function show(t) {
+      document.querySelectorAll('section').forEach(s => s.classList.toggle('on', s.id == t));
+      document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.t == t));
+      if (t == 'image' && $('#cf').src == 'about:blank') {
+        $('#cf').src = 'http://127.0.0.1:8188';
+      }
+      if (t == 'models') loadModels();
+      if (t == 'memory') loadCps();
+    }
+
+    $('#tabs').onclick = e => {
+      const b = e.target.closest('button');
+      if (b && b.dataset.t) show(b.dataset.t);
+    };
+
+    const APP_ICONS = { comfyui: '🎨', lmstudio: '🤖', acestep: '🎵' };
+
+    const APP_DESCS = {
+      comfyui: 'The full editor behind Create. Make pictures, videos and 3D models.',
+      lmstudio: 'Runs AI chat models on your computer. It can also read pictures and screens.',
+      acestep: 'Makes songs and background music from a sentence. Use it from the Music tab.'
+    };
+
+    async function status() {
+      try {
+        const r = await (await fetch('/api/status')).json();
+        const s = r.system;
+
+        // nvidia-smi gives "name, used, total, temperature", one line per card.
+        const found = s.gpu && s.gpu !== 'n/a';
+        $('#vram-badge').textContent = found ? 'Active' : 'n/a';
+        if (found) {
+          const [name, used, total, temp] = s.gpu.split('\n')[0].split(',').map(x => x.trim());
+          $('#gpu-text').textContent = `${name} | ${used} / ${total} | ${temp}°C`;
+          $('#vram-val').textContent = `${used} / ${total}`;
+          $('#temp-val').textContent = `${temp} °C`;
+          const pct = Math.min(100, Math.round((parseInt(used) || 0) / (parseInt(total) || 1) * 100));
+          $('#vram-bar').style.width = pct + '%';
+          if (pct > 85) $('#vram-bar').style.background = 'linear-gradient(90deg, #f59e0b, #ef4444)';
+          $('#temp-bar').style.width = Math.min(100, Math.round((parseInt(temp) || 0) / 90 * 100)) + '%';
+        } else {
+          $('#gpu-text').textContent = 'GPU not detected';
+          $('#vram-val').textContent = 'GPU not detected';
+          $('#vram-bar').style.width = $('#temp-bar').style.width = '0';
+        }
+
+        const disks = Object.entries(s).filter(([k]) => k.startsWith('disk_')).map(([k, v]) => [k.slice(5), v]);
+        $('#disk-chip').style.display = disks.length ? '' : 'none';
+        $('#disk-text').textContent = 'Free: ' + disks.map(([d, gb]) => `${d}: ${gb} GB`).join(' | ');
+        if (disks.length) {
+          const [d, gb] = disks.reduce((a, b) => b[1] > a[1] ? b : a);
+          $('#drive-name').textContent = `Drive ${d}:`;
+          $('#drive-val').textContent = `${gb} GB Free`;
+        }
+
+        // Render Cards
+        $('#apps').innerHTML = Object.entries(r.apps).map(([k, a]) => `
+          <div class="card">
+            <div>
+              <div class="card-top">
+                <div class="app-icon">${APP_ICONS[k] || '💻'}</div>
+                <div class="app-meta">
+                  <h3>${a.name}</h3>
+                  <div class="app-desc">${APP_DESCS[k] || ''}</div>
+                </div>
+              </div>
+            </div>
+            <div class="card-bottom">
+              <span class="status-badge ${a.running ? 'online' : 'offline'}">
+                <span class="dot ${a.running ? 'on' : ''}"></span>
+                ${a.running ? 'Running' : 'Offline'}
+              </span>
+              <div class="row">
+                <button class="btn" onclick="open_('${k}')">${a.running ? 'Active' : 'Launch'}</button>
+                ${a.url ? `<a class="btn alt" target="_blank" href="${a.url}">Open ↗</a>` : ''}
+              </div>
+            </div>
+          </div>
+        `).join('');
+      } catch (e) {
+        console.error('Status fetch error:', e);
+      }
+    }
+
+    async function loadModels() {
+      const m = await (await fetch('/api/models')).json();
+      const t = (n, a) => `
+        <div style="margin-top:20px">
+          <h3>${n}</h3>
+          <table>
+            <tr><th>File</th><th>Size (GB)</th></tr>
+            ${a.map(x => `<tr><td><code>${x.file}</code></td><td><strong>${x.gb} GB</strong></td></tr>`).join('')}
+          </table>
+        </div>
+      `;
+      $('#mods').innerHTML = t('LM Studio Models', m.lmstudio) + t('ComfyUI Models', m.comfyui);
+    }
+
+    async function loadCps() {
+      const c = await (await fetch('/api/checkpoints')).json();
+      $('#cps').innerHTML = c.map(x => `
+        <div style="margin-bottom:20px">
+          <h3 style="font-size:15px;margin-bottom:8px;color:#a5b4fc">📄 ${x.file}</h3>
+          <pre>${x.text.replace(/</g, '&lt;')}</pre>
+        </div>
+      `).join('') || '<p style="color:var(--tx-muted)">No notes yet.</p>';
+    }
+
+    show('home');
+    status();
+    // Project notes are only offered when there are some.
+    fetch('/api/checkpoints').then(r => r.json()).then(c => { if (!c.length) $('#tabs [data-t="memory"]')?.remove(); });
+    setInterval(status, 15000);
+  </script>
+  <script src="manager.js"></script>
+<script src="studio.js?v=5"></script><script src="gallery.js?v=2"></script><script src="music.js"></script><script src="polish.js"></script><script src="chat.js"></script><script src="code.js"></script><script src="settings.js"></script><script src="start.js?v=13"></script></body>
+</html>
+
+
+
+
+

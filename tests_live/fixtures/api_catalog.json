@@ -1,0 +1,18 @@
+[
+ {
+  "name": "Sample unet",
+  "folder": "unet",
+  "gb": 1.5,
+  "url": "https://huggingface.co/owner/repo/resolve/main/unet.gguf",
+  "installed": true,
+  "partial": false
+ },
+ {
+  "name": "Sample lmstudio",
+  "folder": "lmstudio",
+  "gb": 1.5,
+  "url": "https://huggingface.co/owner/repo/resolve/main/lmstudio.gguf",
+  "installed": true,
+  "partial": false
+ }
+]

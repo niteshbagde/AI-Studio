@@ -1,0 +1,11 @@
+[
+ "unet",
+ "text_encoders",
+ "vae",
+ "checkpoints",
+ "loras",
+ "controlnet",
+ "upscale_models",
+ "diffusion_models",
+ "lmstudio"
+]
